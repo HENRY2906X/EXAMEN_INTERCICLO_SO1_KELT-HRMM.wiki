@@ -4,10 +4,10 @@
 
 ### Entorno y Servicios
 
-* 01 Entono Base
-* 02 DNS
-* 03 WEB
-* 04 SSH/SCP
+* 00-Entono Base
+* 01-DNS
+* 02-HTTPD
+* 03-SSH/SCP
 
 ### Documentación por:
 * [Karina León](mailto:karina.leon@ucuenca.edu.ec)
