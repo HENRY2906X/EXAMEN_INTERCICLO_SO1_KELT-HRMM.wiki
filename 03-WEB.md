@@ -16,7 +16,6 @@
     * Http y http-tools
     * firewall-cmd
 * Directorio de Raíz Web: `/var/www/html`
-* Ruta correspondiente a páginas predeterminadas como `/usr/share/httpd/noindex/`
 * Usuario con permisos de administración delegados.
 
 ### Requisitos de red
@@ -36,6 +35,12 @@
 2. Se edita por bloques con el comando `sudo nano /usr/share/httpd/noindex/index.html` se recomienda agregar el nombre del editor y cambiar la imagen
     1. Para editar la imagen del logo se edita la línea donde se encuentra la imagen en formato Base64 y se coloca "/image", se agrega la imagen a la ruta `/var/www/html/image`
     2. Se otorgan permisos globales de lectura para el uso de la imagen con el comando `sudo chmod 644 /usr/share/httpd/noindex/image`
+
+### Creación de página web personalizada
+1. Se crea el archivo `index.html` y se agrega el código **html** de una pagina web, para esta práctica se replicado la apariencia de una web de streaming de películas y series.
+2. Se envía el o los archivos de la pagina web (`index.html & sesion.html`) a la carpeta home del usuario del servidor mediante el protocolo SCP de conexión SSH
+3. Desde la carpeta home copiamos los archivos `.html` a la dirección respectiva en `/var/www/html/` con el comando `sudo cp /home/helikamel8/* /var/www/html/`
+4. Se configuran los permisos para que se puedan leer los archivos con el comando `sudo chmod -R 755 /var/www/html/`
 
 ## Aseguramiento Seguridad SELinux/Firewall
 
