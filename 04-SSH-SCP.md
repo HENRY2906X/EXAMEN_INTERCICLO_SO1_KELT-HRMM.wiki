@@ -42,7 +42,8 @@
 1. Se abre la terminal de MobaxTerm y se selecciona la sesión de SSH
 2. Se inicia con la dirección del servidor y las credenciales del usuario
 3. Se observa la conexión correcta del servidor SSH
-imagen
+    * <img width="818" height="233" alt="image" src="https://github.com/user-attachments/assets/2fd51c4e-21c3-444f-b893-28a14aca302c" />
+
 
 ### Envío y Descarga de ficheros y directorios mediante SCP 
 
@@ -53,3 +54,7 @@ imagen
 * **Descarga de archivos o ficheros**
     * Para la descarga de ficheros del servidor se usa la siguiente estructura de comando `scp -P 2027 helikamel8@192.168.18.164:/home/helikamel8/"archivo_centos.txt" .`
         * Después del puerto se agrega el usuario y su dirección; se agregan dos puntos y se escribe la ruta del archivo en los directorios del servidor
+
+* Imagen representativa de la práctica
+    * <img width="1202" height="216" alt="image" src="https://github.com/user-attachments/assets/1797aaf1-9f30-47de-a5b4-f037efa492ed" />
+
