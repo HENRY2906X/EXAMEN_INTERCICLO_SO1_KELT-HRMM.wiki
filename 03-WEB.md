@@ -1,6 +1,6 @@
 # Servidor de página web http con Apache
 
-## Arquitectura y requisitos
+## 01 Arquitectura y requisitos
 
 ### Arquitectura
 
@@ -22,7 +22,7 @@
 
 * Puertos de red en enlistados en las reglas del firewall: 80/tcp y 443/tcp
 
-## Despliegue y configuración del servicio
+## 02 Despliegue y configuración del servicio
 
 ### Activación de servicio
 
@@ -42,7 +42,7 @@
 3. Desde la carpeta home copiamos los archivos `.html` a la dirección respectiva en `/var/www/html/` con el comando `sudo cp /home/helikamel8/* /var/www/html/`
 4. Se configuran los permisos para que se puedan leer los archivos con el comando `sudo chmod -R 755 /var/www/html/`
 
-## Aseguramiento Seguridad SELinux/Firewall
+## 03 Aseguramiento Seguridad SELinux/Firewall
 
 ### Configuración del Firewall y SELinux
 
@@ -50,6 +50,18 @@
 2. Se recarga el servicio del firewall para activar la regla con el comando `sudo firewall-cmd --reload`
 3. Se asigna el contexto de seguridad HTTP adecuado a los recursos ubicados en la raíz web con el comando `sudo chcon -R -t httpd_sys_content_t /var/www/html/`
  
-## Pruebas de Aceptación y Troubleshooting
+## 04 Pruebas de Aceptación y Troubleshooting
 
 ### Casos de Prueba y Validación
+
+* Acceso a la página web mendiante el dominio personalizado `KHER.kher.edu`
+    * <img width="1867" height="775" alt="image" src="https://github.com/user-attachments/assets/52dc6ce8-da1a-43ab-8ffc-7a1f280e4b80" />
+
+### Contingencia a posibles errores
+
+* Error 403:
+    * Causa: El contexto de seguridad de SELinux en los archivos copiados es incorrecto o faltan permisos de lectura a nivel de sistema de archivos.
+    * Posible solución: Asignar el tipo de contexto correcto con ``sudo chcon -t httpd_sys_content_t /var/www/html/`` y corregir permisos con ``sudo chmod 644 /var/www/html/``.
+* Incapacidad de conexión remota desde clientes (Tiempo de espera agotado):
+    * Causa: El servicio http no está permitido dentro de la zona activa de ``firewalld``.
+    * Solución: Ejecutar ``sudo firewall-cmd --add-service=http --permanent && sudo firewall-cmd --reload`` y comprobar las reglas con ``sudo firewall-cmd --list-all``.
