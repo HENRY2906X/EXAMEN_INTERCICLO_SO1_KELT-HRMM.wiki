@@ -63,6 +63,10 @@
 | **Conexión de Red (HTTPD)** | Salida / Red | Booleano | `setsebool -P httpd_can_network_connect 1` |
 
 ## 04 Pruebas de Aceptación y Troubleshooting
+* Demostración de personalización del Servidor 
+    * Imagen demostrativa
+    * <img width="818" height="512" alt="Screenshot 2026-11-19 215609" src="https://github.com/user-attachments/assets/296ca334-6e86-423e-84ac-fc778a1131f0" />
+
 * Pruebas de aceptación y troubleshooting en sus respectivas páginas
     * [[DNS|https://github.com/HENRY2906X/EXAMEN_INTERCICLO_SO1_KELT-HRMM/wiki/02-DNS#04-pruebas-de-aceptaci%C3%B3n-y-troubleshooting]]
     * [[HTTP|https://github.com/HENRY2906X/EXAMEN_INTERCICLO_SO1_KELT-HRMM/wiki/03-WEB#04-pruebas-de-aceptaci%C3%B3n-y-troubleshooting]]
